@@ -21,9 +21,9 @@ a much smoother learning curve, orders of magnitude faster compile times,
 native integration with DL frameworks without writing glue code and much more
 intuitive meta-programming that does not require deep C++ expertise.
 
-This feedstock builds the Python package, the CUTLASS DSL runtime shared
-library, and the development and static-library packages for building C/C++
-against that runtime.
+This feedstock builds the Python package, the iket profiler that ships with
+it, the CUTLASS DSL runtime shared library, and the development and
+static-library packages for building C/C++ against that runtime.
 
 
 About libcute-dsl-runtime
@@ -96,6 +96,25 @@ C/C++ against the runtime. Install those two on their own for the
 C/C++ use case without Python.
 
 
+About nvidia-cutlass-dsl-tools
+------------------------------
+
+Home: https://docs.nvidia.com/cutlass/latest/
+
+Package license: [LicenseRef-NVIDIA-End-User-License-Agreement](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/license.html)
+
+Summary: In-kernel event tracing (iket) profiler for the CUTLASS DSL.
+
+Documentation: https://docs.nvidia.com/cutlass/latest/
+
+The iket (In-Kernel Event Tracing) profiler that ships with the CUTLASS
+DSL: the iket Python package and the run-iket command. run-iket runs a
+workload with an injection library that records timestamped events from
+inside its GPU kernels, then post-processes them into Perfetto, JSON or
+HTML traces. This is the package that pip installs for
+nvidia-cutlass-dsl[tools].
+
+
 Current build status
 ====================
 
@@ -119,6 +138,7 @@ Current release info
 | [![Conda Recipe](https://img.shields.io/badge/recipe-libcute--dsl--runtime--dev-green.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-dev) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/libcute-dsl-runtime-dev.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-dev) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/libcute-dsl-runtime-dev.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-dev) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/libcute-dsl-runtime-dev.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-dev) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-libcute--dsl--runtime--static-green.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-static) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/libcute-dsl-runtime-static.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-static) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/libcute-dsl-runtime-static.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-static) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/libcute-dsl-runtime-static.svg)](https://anaconda.org/conda-forge/libcute-dsl-runtime-static) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-nvidia--cutlass--dsl-green.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/nvidia-cutlass-dsl.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/nvidia-cutlass-dsl.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/nvidia-cutlass-dsl.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-nvidia--cutlass--dsl--tools-green.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl-tools) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/nvidia-cutlass-dsl-tools.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl-tools) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/nvidia-cutlass-dsl-tools.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl-tools) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/nvidia-cutlass-dsl-tools.svg)](https://anaconda.org/conda-forge/nvidia-cutlass-dsl-tools) |
 
 Installing nvidia-cutlass-dsl
 =============================
@@ -137,7 +157,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl
+conda install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl nvidia-cutlass-dsl-tools
 ```
 
 </details>
@@ -146,7 +166,7 @@ conda install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-st
 <summary>With mamba</summary>
 
 ```
-mamba install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl
+mamba install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl nvidia-cutlass-dsl-tools
 ```
 
 </details>
@@ -156,9 +176,9 @@ mamba install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-st
 
 ```
 # for adding to your local project
-pixi add libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl
+pixi add libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl nvidia-cutlass-dsl-tools
 # for installing globally
-pixi global install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl
+pixi global install libcute-dsl-runtime libcute-dsl-runtime-dev libcute-dsl-runtime-static nvidia-cutlass-dsl nvidia-cutlass-dsl-tools
 ```
 
 </details>
