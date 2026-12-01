@@ -33,10 +33,12 @@ source:
     sha256: "6edfced50ef03acc80c216caff57fe2f2dcac7451a83f3e81586a6fba7f27f1e"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-x86_64/nvidia_cutlass_dsl-windows-x86_64-{{ version }}_cuda13-archive.zip"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
     sha256: "cb930990c91047a7b07ba9cee9fe423949e9f80600ef4ecd4a102f4da5b00dda"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
+  - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-arm64/nvidia_cutlass_dsl-windows-arm64-{{ version }}_cuda13-archive.zip"  # [win and arm64 and (cuda_compiler_version or "").startswith("13")]
+    sha256: "7665d136090a265edd5ca2188ef1d0a938fea67820abf39e562ccea1e183984f"  # [win and arm64 and (cuda_compiler_version or "").startswith("13")]
 
 build:
   number: 0
-  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "")]
+  skip: true  # [not (linux64 or aarch64 or win64 or (win and arm64)) or cuda_compiler_version in ("None", "")]
 
 requirements:
   build:
@@ -200,7 +202,8 @@ outputs:
         - cuda-bindings >={{ cuda_bindings_min }}
         # Provides the `tvm_ffi` module used by the TVM-FFI interop paths.
         # load_module() → ctypes.CDLL → dlopen
-        - apache-tvm-ffi
+        # conda-forge has no win-arm64 build of it yet, and it is not a hard dependency.
+        - apache-tvm-ffi  # [not (win and arm64)]
         - {{ pin_compatible("cuda-version", min_pin="x", max_pin="x") }}
         - {{ pin_subpackage("libcute-dsl-runtime", exact=True) }}
         # Installing this package covers the C/C++ use case as well as the
