@@ -12,7 +12,7 @@ other_ctk_major=12
 [[ "$ctk_major" == "12" ]] && other_ctk_major=13
 dsl_root="$SP_DIR/nvidia_cutlass_dsl"
 
-# Eventually we'll install cutlass and iket into this output's own host prefix (after python is present).
+# Eventually we'll install cutlass into this output's own host prefix (after python is present).
 # Install into this output's own host prefix (after python is present).
 #mkdir -p "$SP_DIR"
 #cp -vrpd "$pydir"/. "$SP_DIR/"
@@ -21,7 +21,7 @@ dsl_root="$SP_DIR/nvidia_cutlass_dsl"
 # Eventually we'll remove this and follow conda's layout
 mkdir -p "$dsl_root/dsl_packages"
 cp -vrpd "$pydir"/. "$dsl_root/dsl_packages/"
-echo "nvidia_cutlass_dsl/dsl_packages" > "$SP_DIR/nvidia_cutlass_dsl_packages.pth"
+cp -v "$SRC_DIR/nvidia_cutlass_dsl_packages.pth" "$SP_DIR/"
 
 # Since we are mimicing wheel layout for conda, lib/ and include/ appear in two
 # places. Nothing is duplicated: every entry here links back to the canonical

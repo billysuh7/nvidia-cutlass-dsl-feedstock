@@ -1,5 +1,5 @@
 {% set name = "nvidia_cutlass_dsl" %}
-{% set version = "4.8.1" %}
+{% set version = "4.9.0.dev1" %}
 {% set arm_variant_type = arm_variant_type | default("sbsa") %}
 {% set cuda_compiler_version = cuda_compiler_version | default("None") %}
 {% set cuda_major = cuda_compiler_version.split(".")[0] %}
@@ -15,7 +15,6 @@
 # Runtime dependency bounds, mirroring the wheel's Requires-Dist metadata.
 {% set typing_extensions_min = "4.10" %}
 {% set cuda_bindings_min = "12.8" %}
-{% set protobuf_min = "4.21.12" %}
 
 package:
   name: nvidia-cutlass-dsl-split
@@ -23,21 +22,21 @@ package:
 
 source:
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-x86_64/nvidia_cutlass_dsl-linux-x86_64-{{ version }}_cuda12-archive.tar.xz"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
-    sha256: "1cde7985d91fbdd5b316dad7237ccc6ce7aeed03f2b9bd75fcc2f8a9ace12488"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
+    sha256: "2532752ddaeb286b737f4bb788585b5f897af9a03e7b91088448291f69aa7e9a"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-x86_64/nvidia_cutlass_dsl-linux-x86_64-{{ version }}_cuda13-archive.tar.xz"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
-    sha256: "b134178485cf928e25a52649da438855eae90487752c9c1f30ee79a4b937ab21"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
+    sha256: "cec4705d08f0df09994a3da92edeee90c247b5663e0e37984372bfad12094130"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-sbsa/nvidia_cutlass_dsl-linux-sbsa-{{ version }}_cuda12-archive.tar.xz"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
-    sha256: "8f0c8bb8b38206151d7f03aef2befc9a24f1667cb936eed5f2a7bcf027196279"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
+    sha256: "47d37f558bf8e745b955c55b19d85f8dac5b471aab6e68c91bf578ef91e33de6"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-sbsa/nvidia_cutlass_dsl-linux-sbsa-{{ version }}_cuda13-archive.tar.xz"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
-    sha256: "b2e1fb7feadf954b9492525bc2d023bb3d0b171a3f1c7aeb81b2a3bd3120a349"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
+    sha256: "ed282d6dafbaff36c7263799709b95d9e33e6211bc8ec4ee77198d80b3c52807"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-x86_64/nvidia_cutlass_dsl-windows-x86_64-{{ version }}_cuda12-archive.zip"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
-    sha256: "f762654f0c795a32c858a46f741bebc80f3ab0bf605f7fcd38e5eea046e124bc"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
+    sha256: "da5eddf8ff73cae8494f83ee3313073b58b22c0a73b8908b72bae28bbb74122b"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-x86_64/nvidia_cutlass_dsl-windows-x86_64-{{ version }}_cuda13-archive.zip"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
-    sha256: "e9049aaee440dc9f5c81e0fdfa46dc397c77937652f32d96eacae82cb438c3e8"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
+    sha256: "695c04161ee26b9e5d9e39976ea48445038d98367d8773dda410cddc1cad6513"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
 
 build:
-  number: 1
-  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "") or (win and is_freethreading)]
+  number: 0
+  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "")]
 
 requirements:
   build:
@@ -196,9 +195,9 @@ outputs:
         - python
         # Python 3.11 and above have the `strenum` module built-in
         - backports.strenum  # [py<311]
+        - packaging
         - typing-extensions >={{ typing_extensions_min }}
         - cuda-bindings >={{ cuda_bindings_min }}
-        - protobuf >={{ protobuf_min }}
         # Provides the `tvm_ffi` module used by the TVM-FFI interop paths.
         # load_module() → ctypes.CDLL → dlopen
         - apache-tvm-ffi
@@ -213,13 +212,14 @@ outputs:
       run_constrained:
         # Optional: only needed to disassemble the cubins when needed
         - cuda-nvdisasm
+        # Optional: the iket profiler
+        # Pinned by version only, because only one CUDA job builds it.
+        - nvidia-cutlass-dsl-tools =={{ version }}  # [linux]
     test:
       requires:
         - pip
       imports:
         - cutlass
-        # The Windows redist archive does not ship iket.
-        - iket  # [linux]
       commands:
         # The dist-info from the redist archive is what downstream `pip check` looks for.
         - test -f $SP_DIR/nvidia_cutlass_dsl-{{ version }}.dist-info/METADATA                         # [linux]
@@ -230,7 +230,6 @@ outputs:
         # nvidia_cutlass_dsl/dsl_packages.
         - test -f $SP_DIR/nvidia_cutlass_dsl_packages.pth                                              # [linux]
         - test -d $SP_DIR/nvidia_cutlass_dsl/dsl_packages/cutlass                                      # [linux]
-        - test -d $SP_DIR/nvidia_cutlass_dsl/dsl_packages/iket                                         # [linux]
         - test -f $SP_DIR/nvidia_cutlass_dsl/cu{{ cuda_major }}/lib/libcute_dsl_runtime.so             # [linux]
         - test -f $SP_DIR/nvidia_cutlass_dsl/cu{{ cuda_major }}/lib/libcuda_dialect_runtime_static.a   # [linux]
         - test -f $SP_DIR/nvidia_cutlass_dsl/cu{{ cuda_major }}/include/CuteDSLRuntime.h               # [linux]
@@ -267,6 +266,57 @@ outputs:
         C/C++ use case without Python.
       doc_url: https://docs.nvidia.com/cutlass/latest/
 
+  # The iket profiler: Python code, the CPython-ABI-specific extension modules
+  # and the CUDA injection library; one per python. The Windows archives do
+  # not ship it.
+  - name: nvidia-cutlass-dsl-tools
+    script: install_cutlass_dsl_tools.sh
+    build:
+      # iket does not depend on the CUDA version, so build it once, in the job
+      # for the lowest CUDA version that conda-forge builds.
+      skip: true  # [win or cuda_compiler_version != cuda_compiler_version_min]
+      string: "py{{ py }}{{ 't' if (python | default('')).endswith('t') else '' }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}"
+      # conda-build writes bin/run-iket from this entry and packages it with
+      # this output. The presence of entry_points.txt in the archive's
+      # dist-info does not create the script.
+      entry_points:
+        - run-iket = iket.cli.main:entrypoint
+      missing_dso_whitelist:
+        - "*libcuda.so*"              # driver, not provided by any conda package
+    requirements:
+      build:
+        - {{ stdlib("c") }}
+      host:
+        - python
+      run:
+        - python
+    test:
+      requires:
+        - pip
+      imports:
+        - iket
+        - iket.cli
+        - iket.profiler
+      commands:
+        - python -c "import importlib.metadata as m; assert m.version('nvidia-cutlass-dsl-tools') == '{{ version }}'"
+        - pip show nvidia-cutlass-dsl-tools
+        - test -f $PREFIX/bin/run-iket
+        - run-iket --help
+    about:
+      home: https://docs.nvidia.com/cutlass/latest/
+      license: LicenseRef-NVIDIA-End-User-License-Agreement
+      license_file: LICENSE
+      license_url: https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/license.html
+      summary: In-kernel event tracing (iket) profiler for the CUTLASS DSL.
+      description: |
+        The iket (In-Kernel Event Tracing) profiler that ships with the CUTLASS
+        DSL: the iket Python package and the run-iket command. run-iket runs a
+        workload with an injection library that records timestamped events from
+        inside its GPU kernels, then post-processes them into Perfetto, JSON or
+        HTML traces. This is the package that pip installs for
+        nvidia-cutlass-dsl[tools].
+      doc_url: https://docs.nvidia.com/cutlass/latest/
+
 about:
   home: https://docs.nvidia.com/cutlass/latest/
   license: LicenseRef-NVIDIA-End-User-License-Agreement
@@ -280,9 +330,9 @@ about:
     native integration with DL frameworks without writing glue code and much more
     intuitive meta-programming that does not require deep C++ expertise.
 
-    This feedstock builds the Python package, the CUTLASS DSL runtime shared
-    library, and the development and static-library packages for building C/C++
-    against that runtime.
+    This feedstock builds the Python package, the iket profiler that ships with
+    it, the CUTLASS DSL runtime shared library, and the development and
+    static-library packages for building C/C++ against that runtime.
   doc_url: https://docs.nvidia.com/cutlass/latest/
 
 extra:

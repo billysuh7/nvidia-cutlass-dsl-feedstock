@@ -18,7 +18,7 @@ set "dsl_root=%SP_DIR%\nvidia_cutlass_dsl"
 :: Eventually we'll remove this and follow conda's layout
 xcopy "%pydir%" "%dsl_root%\dsl_packages" /E /I /Y
 if errorlevel 1 exit 1
-> "%SP_DIR%\nvidia_cutlass_dsl_packages.pth" echo nvidia_cutlass_dsl/dsl_packages
+copy "%SRC_DIR%\nvidia_cutlass_dsl_packages.pth" "%SP_DIR%\"
 if errorlevel 1 exit 1
 
 :: Since we are mimicking wheel layout for conda, the runtime library, the static
