@@ -143,10 +143,10 @@ Current release info
 Installing nvidia-cutlass-dsl
 =============================
 
-Installing `nvidia-cutlass-dsl` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
+Installing `nvidia-cutlass-dsl` from the `conda-forge/label/nvidia-cutlass-dsl_dev` channel can be achieved by adding `conda-forge/label/nvidia-cutlass-dsl_dev` to your channels with:
 
 ```
-conda config --add channels conda-forge
+conda config --add channels conda-forge/label/nvidia-cutlass-dsl_dev
 conda config --set channel_priority strict
 ```
 
@@ -192,7 +192,7 @@ It is possible to list all of the versions of `libcute-dsl-runtime` available on
 <summary>With conda</summary>
 
 ```
-conda search libcute-dsl-runtime --channel conda-forge
+conda search libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 ```
 
 </details>
@@ -201,7 +201,7 @@ conda search libcute-dsl-runtime --channel conda-forge
 <summary>With mamba</summary>
 
 ```
-mamba search libcute-dsl-runtime --channel conda-forge
+mamba search libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 ```
 
 </details>
@@ -210,7 +210,7 @@ mamba search libcute-dsl-runtime --channel conda-forge
 <summary>With pixi</summary>
 
 ```
-pixi search libcute-dsl-runtime --channel conda-forge
+pixi search libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 ```
 
 </details>
@@ -220,13 +220,13 @@ pixi search libcute-dsl-runtime --channel conda-forge
 
 ```
 # Search all versions available on your platform:
-mamba repoquery search libcute-dsl-runtime --channel conda-forge
+mamba repoquery search libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 
 # List packages depending on `libcute-dsl-runtime`:
-mamba repoquery whoneeds libcute-dsl-runtime --channel conda-forge
+mamba repoquery whoneeds libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 
 # List dependencies of `libcute-dsl-runtime`:
-mamba repoquery depends libcute-dsl-runtime --channel conda-forge
+mamba repoquery depends libcute-dsl-runtime --channel conda-forge/label/nvidia-cutlass-dsl_dev
 ```
 
 </details>

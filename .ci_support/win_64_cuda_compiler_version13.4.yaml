@@ -7,7 +7,7 @@ c_stdlib:
 channel_sources:
 - conda-forge
 channel_targets:
-- conda-forge main
+- conda-forge nvidia-cutlass-dsl_dev
 cuda_compiler:
 - cuda-nvcc
 cuda_compiler_version:
