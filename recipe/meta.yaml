@@ -288,11 +288,17 @@ outputs:
         - "*libcuda.so*"              # driver, not provided by any conda package
     requirements:
       build:
+        - {{ compiler('c') }}
+        - {{ compiler('cxx') }}
         - {{ stdlib("c") }}
       host:
         - python
       run:
         - python
+      run_constrained:
+        # iket can run without the DSL, but when both are installed they have to
+        # be the same release.
+        - nvidia-cutlass-dsl =={{ version }}
     test:
       requires:
         - pip

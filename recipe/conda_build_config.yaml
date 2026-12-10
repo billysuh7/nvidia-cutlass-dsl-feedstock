@@ -2,10 +2,6 @@ c_stdlib_version:          # [linux]
   - None                   # [linux]
   - "2.28"                 # [linux]
   - "2.28"                 # [linux]
-# conda-forge's global pinning has no CUDA version for win-arm64 yet, and the
-# windows-arm64 redist archive is CUDA 13 only.
-cuda_compiler_version:     # [win and arm64]
-  - "13.4"                 # [win and arm64]
 # Pre-releases go to the nvidia-cutlass-dsl_dev label, never to main. This
 # setting belongs only on the dev branch.
 channel_targets:
